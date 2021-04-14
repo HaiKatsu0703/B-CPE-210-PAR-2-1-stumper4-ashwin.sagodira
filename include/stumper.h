@@ -8,7 +8,10 @@
 #ifndef STUMPER_H_
 # define STUMPER_H_
 
+#include "my.h"
+
 /* Static values */
+//static const int pos = pos * db->count;
 
 /* Print map prototypes */
 

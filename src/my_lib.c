@@ -76,9 +76,7 @@ char **fs_open_file(char const *filepath, mydb_t *db)
     buffer[file.st_size] = '\0';
     if (a <= 0)
         return NULL;
-    for (int i = 0; buffer[i] != '\0'; i++)
-        buffer[i] == '\n' ? buffer[i] = ';': 0;
-    db->tab = str_to_array(buffer, ';');
+    db->tab = str_to_array(buffer, '\n');
     if (db->tab == NULL)
         return NULL;
     free(buffer);
