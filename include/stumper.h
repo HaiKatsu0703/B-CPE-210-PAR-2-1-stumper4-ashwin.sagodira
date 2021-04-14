@@ -12,6 +12,7 @@
 
 /* Static values */
 //static const int pos = pos * db->count;
+int error_handling(int ac, char **av);
 
 /* Print map prototypes */
 

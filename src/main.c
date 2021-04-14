@@ -26,44 +26,12 @@ int error_in_int_value(char **my_db, mydb_t *db)
     return 0;
 }
 
-char *pars_db_int(char const *filename, mydb_t *db)
-{
-/*    char **my_db = fs_open_file(filename, db);
-//    int id_movie = atoi(my_db[0 + pos * db->count]);
-    char *title = my_db[1 + pos * db->count];
-    char *synposis = my_db[2 + pos * db->count];
-//    int id_director = atoi(my_db[3 + pos * db->count]);
-    char *director = my_db[4 + pos * db->count];
-    //   int id_type = atoi(my_db[5 + pos * db->count]);
-    char *type = my_db[6 + pos * db->count];
-        
-    if (id_movie <= 0 || error_in_int_value(my_db, db) == 1)
-        id_movie = -1;
-    printf("%d;", id_movie);
-    if (title == NULL)
-        return NULL;
-    printf("%c%s%c;", double_cote, title, double_cote);
-    if (synposis == NULL)
-        return NULL;
-    printf("%c%s%c;", double_cote, synposis, double_cote);
-    if (id_director <= 0 || error_in_int_value(my_db, db) == 2)
-        id_director = -1;
-    printf("%d;", id_director);
-    if (director == NULL || my_strlen(director) > 16)
-        return NULL;
-    printf("%c%s%c;", double_cote, director, double_cote);
-    if (id_type <= 0 || error_in_int_value(my_db, db) == 3)
-        return NULL;
-    printf("%d;", id_type);
-    if (type == NULL)
-        return NULL;
-    printf("%c%s%c\n", double_cote, my_db[6], double_cote);
-    db->count++; */
-}
 
 char *pars_db_char(char const *filename, mydb_t *db)
 {
     char **my_db = fs_open_file(filename, db);
+    if (my_db == NULL)
+        return NULL;
     int id_movie = atoi(my_db[0 + pos * db->count]);
     char *title = my_db[1 + pos * db->count];
     char *synposis = my_db[2 + pos * db->count];
@@ -100,10 +68,12 @@ int main(int ac, char **av)
 {
     mydb_t db;
     db.count = 0;
-   
-    pars_db_char(av[1], &db);    
-    pars_db_char(av[1], &db);
+
+    if (error_handling(ac, av) == 1)
+        return 84;
     
-    printf("Il y'a %d tables\n", db.count);
+    if (pars_db_char(av[1], &db) == NULL)
+        return 84;    
+
     return 0;
 }
